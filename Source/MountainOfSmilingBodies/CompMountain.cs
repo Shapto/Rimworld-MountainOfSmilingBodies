@@ -18,13 +18,24 @@ namespace MountainOfSmilingBodies
 
         public void Notify_BodyConsumed()
         {
-            // TOOLS: MountainOfSmilingBodiesMod.Settings.bodiesPerStage, StageExtension.nextStageKind (null at stage 3),
-            //        MountainStageUtility.ChangeStage(Mountain, kind, growing: true)
+            int bodiesPerStage = MountainOfSmilingBodiesMod.Settings.bodiesPerStage;
+            if (bodiesEatenThisStage >= bodiesPerStage && StageExtension.nextStageKind != null)
+            {
+                MountainStageUtility.ChangeStage(Mountain, StageExtension.nextStageKind, growing: true);
+            }
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            // TOOLS: if (!DebugSettings.ShowDevGizmos) yield break;
+            //        new Command_Action { defaultLabel = "DEV: Grow", action = () => ... }
+            //        StageExtension.nextStageKind (skip when null), MountainStageUtility.ChangeStage(Mountain, kind, true)
+            //        Same again for "DEV: Shrink" with previousStageKind and false
         }
 
         public override void PostExposeData()
         {
-            // TOOLS: Scribe_Values.Look(ref bodiesEatenThisStage, "bodiesEatenThisStage", 0)
+            Scribe_Values.Look(ref bodiesEatenThisStage, "bodiesEatenThisStage", 0);
         }
     }
 
