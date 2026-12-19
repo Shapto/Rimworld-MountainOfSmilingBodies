@@ -18,6 +18,7 @@ namespace MountainOfSmilingBodies
 
         public void Notify_BodyConsumed()
         {
+            bodiesEatenThisStage++;
             int bodiesPerStage = MountainOfSmilingBodiesMod.Settings.bodiesPerStage;
             if (bodiesEatenThisStage >= bodiesPerStage && StageExtension.nextStageKind != null)
             {

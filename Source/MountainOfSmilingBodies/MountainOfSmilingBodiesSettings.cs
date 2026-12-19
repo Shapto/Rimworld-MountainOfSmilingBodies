@@ -14,7 +14,11 @@ namespace MountainOfSmilingBodies
 
         public override void ExposeData()
         {
-            // TOOLS: Scribe_Values.Look(ref field, "fieldName", defaultValue) for each field
+            Scribe_Values.Look(ref escapeChancePerHour, "escapeChancePerHour", 0.5f);
+            Scribe_Values.Look(ref escapeCorpseRadius, "escapeCorpseRadius", 50);
+            Scribe_Values.Look(ref bodiesPerStage, "bodiesPerStage", 3);
+            Scribe_Values.Look(ref bodySeekRadius, "bodySeekRadius", 40);
         }
+
     }
 }
