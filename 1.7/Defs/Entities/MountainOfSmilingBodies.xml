@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- ===================== Race (ThingDefs) ===================== -->
+
+	<ThingDef ParentName="BasePawn" Name="MountainBase" Abstract="True">
+		<label>mountain of smiling bodies</label>
+		<description>TODO (placeholder)</description>
+		<statBases>
+			<MoveSpeed>2.4</MoveSpeed>
+			<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+			<ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+			<ComfyTemperatureMin>-100</ComfyTemperatureMin>
+			<ComfyTemperatureMax>150</ComfyTemperatureMax>
+			<MinimumContainmentStrength>40</MinimumContainmentStrength>
+		</statBases>
+		<race>
+			<intelligence>Animal</intelligence>
+			<body>QuadrupedAnimalWithPaws</body>
+			<thinkTreeMain>Animal</thinkTreeMain>
+			<thinkTreeConstant>AnimalConstant</thinkTreeConstant>
+			<foodType>None</foodType>
+			<needsRest>false</needsRest>
+			<hasGenders>false</hasGenders>
+			<trainability>None</trainability>
+			<isImmuneToInfections>true</isImmuneToInfections>
+			<lifeExpectancy>1000</lifeExpectancy>
+			<lifeStageAges>
+				<li>
+					<def>AnimalAdult</def>
+					<minAge>0</minAge>
+				</li>
+			</lifeStageAges>
+			<soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+			<soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+			<soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+		</race>
+		<tools>
+			<li>
+				<label>left mass</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>14</power>
+				<cooldownTime>2.2</cooldownTime>
+				<linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup>
+			</li>
+			<li>
+				<label>right mass</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>14</power>
+				<cooldownTime>2.2</cooldownTime>
+				<linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup>
+			</li>
+			<li>
+				<label>mouths</label>
+				<capacities>
+					<li>Bite</li>
+				</capacities>
+				<power>18</power>
+				<cooldownTime>2.6</cooldownTime>
+				<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+			</li>
+		</tools>
+		<comps>
+			<li Class="MountainOfSmilingBodies.CompProperties_Mountain" />
+			<!-- Anomaly capture + study. Check these field names against a vanilla entity def -->
+			<li Class="CompProperties_HoldingPlatformTarget">
+				<baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+			</li>
+			<li Class="CompProperties_Studiable">
+				<frequencyTicks>120000</frequencyTicks>
+				<knowledgeCategory>Advanced</knowledgeCategory>
+				<anomalyKnowledge>2</anomalyKnowledge>
+				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="MountainBase">
+		<defName>Mountain_Stage1</defName>
+		<statBases>
+			<MoveSpeed>2.6</MoveSpeed>
+		</statBases>
+		<race>
+			<baseBodySize>1.5</baseBodySize>
+			<baseHealthScale>2</baseHealthScale>
+		</race>
+		<modExtensions>
+			<li Class="MountainOfSmilingBodies.MountainStageExtension">
+				<stage>1</stage>
+				<nextStageKind>Mountain_Stage2</nextStageKind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="MountainBase">
+		<defName>Mountain_Stage2</defName>
+		<statBases>
+			<MoveSpeed>2.3</MoveSpeed>
+		</statBases>
+		<race>
+			<baseBodySize>2.5</baseBodySize>
+			<baseHealthScale>3.5</baseHealthScale>
+		</race>
+		<modExtensions>
+			<li Class="MountainOfSmilingBodies.MountainStageExtension">
+				<stage>2</stage>
+				<previousStageKind>Mountain_Stage1</previousStageKind>
+				<nextStageKind>Mountain_Stage3</nextStageKind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="MountainBase">
+		<defName>Mountain_Stage3</defName>
+		<statBases>
+			<MoveSpeed>2.0</MoveSpeed>
+		</statBases>
+		<race>
+			<baseBodySize>4</baseBodySize>
+			<baseHealthScale>5.5</baseHealthScale>
+		</race>
+		<modExtensions>
+			<li Class="MountainOfSmilingBodies.MountainStageExtension">
+				<stage>3</stage>
+				<previousStageKind>Mountain_Stage2</previousStageKind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- ===================== PawnKindDefs ===================== -->
+
+	<PawnKindDef Name="MountainKindBase" Abstract="True">
+		<label>mountain of smiling bodies</label>
+		<defaultFactionDef>Entities</defaultFactionDef>
+		<canArriveManhunter>false</canArriveManhunter>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_Stage1</defName>
+		<race>Mountain_Stage1</race>
+		<combatPower>150</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>2.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>2.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_Stage2</defName>
+		<race>Mountain_Stage2</race>
+		<combatPower>300</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>3.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>3.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_Stage3</defName>
+		<race>Mountain_Stage3</race>
+		<combatPower>500</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>4.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>4.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+</Defs>
