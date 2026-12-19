@@ -25,13 +25,37 @@ namespace MountainOfSmilingBodies
             }
         }
 
+        /// <summary>
+        /// Dev gizmos that jump the mountain to the next or previous stage.
+        /// </summary>
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
-            // TOOLS: if (!DebugSettings.ShowDevGizmos) yield break;
-            //        new Command_Action { defaultLabel = "DEV: Grow", action = () => ... }
-            //        StageExtension.nextStageKind (skip when null), MountainStageUtility.ChangeStage(Mountain, kind, true)
-            //        Same again for "DEV: Shrink" with previousStageKind and false
+            if (!DebugSettings.ShowDevGizmos)
+            {
+                yield break;
+            }
+
+            PawnKindDef nextStageKind = StageExtension?.nextStageKind;
+            if (nextStageKind != null)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "DEV: Grow",
+                    action = () => MountainStageUtility.ChangeStage(Mountain, nextStageKind, growing: true)
+                };
+            }
+
+            PawnKindDef previousStageKind = StageExtension?.previousStageKind;
+            if (previousStageKind != null)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "DEV: Shrink",
+                    action = () => MountainStageUtility.ChangeStage(Mountain, previousStageKind, growing: false)
+                };
+            }
         }
+
 
         public override void PostExposeData()
         {
