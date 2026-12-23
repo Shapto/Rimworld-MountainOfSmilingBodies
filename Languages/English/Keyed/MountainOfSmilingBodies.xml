@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<MountainOfSmilingBodies_SettingEscapeChancePerHour>Escape chance per hour while a corpse is near: {0}</MountainOfSmilingBodies_SettingEscapeChancePerHour>
+	<MountainOfSmilingBodies_SettingEscapeCorpseRadius>Corpse distance that allows escape: {0} cells</MountainOfSmilingBodies_SettingEscapeCorpseRadius>
+	<MountainOfSmilingBodies_SettingBodiesPerStage>Bodies eaten per growth stage: {0}</MountainOfSmilingBodies_SettingBodiesPerStage>
+	<MountainOfSmilingBodies_SettingBodySeekRadius>Body search radius while escaped: {0} cells</MountainOfSmilingBodies_SettingBodySeekRadius>
+
+</LanguageData>

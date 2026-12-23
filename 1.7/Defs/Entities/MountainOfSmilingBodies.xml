@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-	<!-- ===================== Race (ThingDefs) ===================== -->
-
 	<ThingDef ParentName="BasePawn" Name="MountainBase" Abstract="True">
-		<label>mountain of smiling bodies</label>
+		<label>mountain of Smiling Bodies</label>
 		<description>TODO (placeholder)</description>
 		<statBases>
 			<MoveSpeed>2.4</MoveSpeed>
@@ -12,47 +9,66 @@
 			<ArmorRating_Sharp>0.2</ArmorRating_Sharp>
 			<ComfyTemperatureMin>-100</ComfyTemperatureMin>
 			<ComfyTemperatureMax>150</ComfyTemperatureMax>
-			<MinimumContainmentStrength>40</MinimumContainmentStrength>
+			<PsychicSensitivity>1</PsychicSensitivity>
+			<ToxicResistance>0.5</ToxicResistance>
+			<PainShockThreshold>100</PainShockThreshold>
+			<MinimumContainmentStrength>90</MinimumContainmentStrength>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
 		</statBases>
 		<race>
-			<intelligence>Animal</intelligence>
 			<body>QuadrupedAnimalWithPaws</body>
-			<thinkTreeMain>Animal</thinkTreeMain>
-			<thinkTreeConstant>AnimalConstant</thinkTreeConstant>
+			<thinkTreeMain>Mountain</thinkTreeMain>
+			<thinkTreeConstant>MountainConstant</thinkTreeConstant>
+			<intelligence>ToolUser</intelligence>
+			<alwaysViolent>true</alwaysViolent>
+			<fleshType>EntityFlesh</fleshType>
+			<bloodDef>Filth_Blood</bloodDef>
+			<bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+			<bleedRateFactor>0.5</bleedRateFactor>
+			<isImmuneToInfections>true</isImmuneToInfections>
+			<hasCorpse>false</hasCorpse>
 			<foodType>None</foodType>
 			<needsRest>false</needsRest>
 			<hasGenders>false</hasGenders>
 			<trainability>None</trainability>
-			<isImmuneToInfections>true</isImmuneToInfections>
+			<disableIgniteVerb>true</disableIgniteVerb>
+			<canBecomeShambler>false</canBecomeShambler>
 			<lifeExpectancy>1000</lifeExpectancy>
 			<lifeStageAges>
 				<li>
-					<def>AnimalAdult</def>
-					<minAge>0</minAge>
+					<def>EntityFullyFormed</def>
 				</li>
 			</lifeStageAges>
+			<hediffGiverSets>
+				<li>AnomalyEntity</li>
+			</hediffGiverSets>
 			<soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
 			<soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
 			<soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+			<soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge>
 		</race>
 		<tools>
 			<li>
 				<label>left mass</label>
+				<labelNoLocation>mass</labelNoLocation>
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
 				<power>14</power>
 				<cooldownTime>2.2</cooldownTime>
 				<linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
 			</li>
 			<li>
 				<label>right mass</label>
+				<labelNoLocation>mass</labelNoLocation>
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
 				<power>14</power>
 				<cooldownTime>2.2</cooldownTime>
 				<linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
 			</li>
 			<li>
 				<label>mouths</label>
@@ -62,25 +78,60 @@
 				<power>18</power>
 				<cooldownTime>2.6</cooldownTime>
 				<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+				<chanceFactor>0.7</chanceFactor>
+			</li>
+			<li>
+				<label>head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>9</power>
+				<cooldownTime>2</cooldownTime>
+				<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+				<chanceFactor>0.2</chanceFactor>
 			</li>
 		</tools>
 		<comps>
 			<li Class="MountainOfSmilingBodies.CompProperties_Mountain" />
-			<!-- Anomaly capture + study. Check these field names against a vanilla entity def -->
 			<li Class="CompProperties_HoldingPlatformTarget">
 				<baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+			</li>
+			<li Class="CompProperties_AttachPoints">
+				<points>
+					<li>
+						<offset>(-.5, 0, .65)</offset>
+						<type>PlatformRestraint0</type>
+					</li>
+					<li>
+						<offset>(.5, 0, .65)</offset>
+						<type>PlatformRestraint1</type>
+					</li>
+					<li>
+						<offset>(.65, 0, -.65)</offset>
+						<type>PlatformRestraint2</type>
+					</li>
+					<li>
+						<offset>(-.65, 0, -.65)</offset>
+						<type>PlatformRestraint3</type>
+					</li>
+				</points>
+			</li>
+			<li Class="CompProperties_ProducesBioferrite">
+				<bioferriteDensity>2</bioferriteDensity>
 			</li>
 			<li Class="CompProperties_Studiable">
 				<frequencyTicks>120000</frequencyTicks>
 				<knowledgeCategory>Advanced</knowledgeCategory>
-				<anomalyKnowledge>2</anomalyKnowledge>
+				<anomalyKnowledge>3</anomalyKnowledge>
 				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+				<requiresHoldingPlatform>true</requiresHoldingPlatform>
 			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="MountainBase">
-		<defName>Mountain_Stage1</defName>
+		<defName>Mountain_StageOne</defName>
 		<statBases>
 			<MoveSpeed>2.6</MoveSpeed>
 		</statBases>
@@ -91,13 +142,13 @@
 		<modExtensions>
 			<li Class="MountainOfSmilingBodies.MountainStageExtension">
 				<stage>1</stage>
-				<nextStageKind>Mountain_Stage2</nextStageKind>
+				<nextStageKind>Mountain_StageTwo</nextStageKind>
 			</li>
 		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="MountainBase">
-		<defName>Mountain_Stage2</defName>
+		<defName>Mountain_StageTwo</defName>
 		<statBases>
 			<MoveSpeed>2.3</MoveSpeed>
 		</statBases>
@@ -108,14 +159,14 @@
 		<modExtensions>
 			<li Class="MountainOfSmilingBodies.MountainStageExtension">
 				<stage>2</stage>
-				<previousStageKind>Mountain_Stage1</previousStageKind>
-				<nextStageKind>Mountain_Stage3</nextStageKind>
+				<previousStageKind>Mountain_StageOne</previousStageKind>
+				<nextStageKind>Mountain_StageThree</nextStageKind>
 			</li>
 		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="MountainBase">
-		<defName>Mountain_Stage3</defName>
+		<defName>Mountain_StageThree</defName>
 		<statBases>
 			<MoveSpeed>2.0</MoveSpeed>
 		</statBases>
@@ -126,77 +177,8 @@
 		<modExtensions>
 			<li Class="MountainOfSmilingBodies.MountainStageExtension">
 				<stage>3</stage>
-				<previousStageKind>Mountain_Stage2</previousStageKind>
+				<previousStageKind>Mountain_StageTwo</previousStageKind>
 			</li>
 		</modExtensions>
 	</ThingDef>
-
-	<!-- ===================== PawnKindDefs ===================== -->
-
-	<PawnKindDef Name="MountainKindBase" Abstract="True">
-		<label>mountain of smiling bodies</label>
-		<defaultFactionDef>Entities</defaultFactionDef>
-		<canArriveManhunter>false</canArriveManhunter>
-	</PawnKindDef>
-
-	<PawnKindDef ParentName="MountainKindBase">
-		<defName>Mountain_Stage1</defName>
-		<race>Mountain_Stage1</race>
-		<combatPower>150</combatPower>
-		<lifeStages>
-			<li>
-				<bodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>2.5</drawSize>
-				</bodyGraphicData>
-				<dessicatedBodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>2.5</drawSize>
-				</dessicatedBodyGraphicData>
-			</li>
-		</lifeStages>
-	</PawnKindDef>
-
-	<PawnKindDef ParentName="MountainKindBase">
-		<defName>Mountain_Stage2</defName>
-		<race>Mountain_Stage2</race>
-		<combatPower>300</combatPower>
-		<lifeStages>
-			<li>
-				<bodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>3.5</drawSize>
-				</bodyGraphicData>
-				<dessicatedBodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>3.5</drawSize>
-				</dessicatedBodyGraphicData>
-			</li>
-		</lifeStages>
-	</PawnKindDef>
-
-	<PawnKindDef ParentName="MountainKindBase">
-		<defName>Mountain_Stage3</defName>
-		<race>Mountain_Stage3</race>
-		<combatPower>500</combatPower>
-		<lifeStages>
-			<li>
-				<bodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>4.5</drawSize>
-				</bodyGraphicData>
-				<dessicatedBodyGraphicData>
-					<texPath>Things/Pawn/Mountain</texPath>
-					<graphicClass>Graphic_Single</graphicClass>
-					<drawSize>4.5</drawSize>
-				</dessicatedBodyGraphicData>
-			</li>
-		</lifeStages>
-	</PawnKindDef>
-
 </Defs>

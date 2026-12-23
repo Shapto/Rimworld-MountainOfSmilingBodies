@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<PawnKindDef Name="MountainKindBase" Abstract="True">
+		<label>mountain of Smiling Bodies</label>
+		<defaultFactionDef>Entities</defaultFactionDef>
+		<canArriveManhunter>false</canArriveManhunter>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_StageOne</defName>
+		<race>Mountain_StageOne</race>
+		<combatPower>150</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>2.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>2.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_StageTwo</defName>
+		<race>Mountain_StageTwo</race>
+		<combatPower>300</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>3.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>3.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="MountainKindBase">
+		<defName>Mountain_StageThree</defName>
+		<race>Mountain_StageThree</race>
+		<combatPower>500</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>4.5</drawSize>
+				</bodyGraphicData>
+				<dessicatedBodyGraphicData>
+					<texPath>Things/Pawn/Mountain</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>4.5</drawSize>
+				</dessicatedBodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+</Defs>
